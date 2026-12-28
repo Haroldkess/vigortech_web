@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
 import Image from "next/image";
 const groups = [
@@ -34,7 +35,10 @@ export default function Footer() {
                 height={36}
               />
             </Link>
-            <Link href="/contact-us">Get in touch ↗</Link>
+            <Link href="/contact-us">
+              Get in touch{" "}
+              <FiArrowUpRight className="vt-inline-arrow" aria-hidden="true" />
+            </Link>
           </div>
           {groups.map((group) => (
             <div key={group[0][0]}>

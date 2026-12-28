@@ -1,4 +1,5 @@
 "use client";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -191,7 +192,7 @@ export default function ContactForm({
               : subscription
                 ? "Send request"
                 : "Send message"}{" "}
-          ↗
+          <FiArrowUpRight aria-hidden="true" />
         </button>
       </fieldset>
       <small>

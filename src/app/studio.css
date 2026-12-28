@@ -107,6 +107,11 @@ html {
   color: #0b2111;
   border: 1px solid transparent;
 }
+.vt-inline-arrow {
+  display: inline-block;
+  font-size: 1.2em;
+  vertical-align: -0.2em;
+}
 .vt-button svg,
 .vt-next svg {
   font-size: 19px;

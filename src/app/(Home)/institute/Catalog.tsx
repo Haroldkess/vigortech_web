@@ -1,4 +1,5 @@
 "use client";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useState } from "react";
 import { courses } from "./courses";
 import CourseArt from "./CourseArt";
@@ -15,7 +16,7 @@ export default function Catalog() {
             skill you want to develop and a project you would like to work on.
           </p>
           <Link href="/contact-us?topic=course" className="vt-next">
-            Contact the Institute ↗
+            Contact the Institute <FiArrowUpRight aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -58,7 +59,13 @@ export default function Catalog() {
               <div className="vt-label">Free · {c.level}</div>
               <h3>{c.title}</h3>
               <p>{c.intro}</p>
-              <strong>Course details ↗</strong>
+              <strong>
+                Course details{" "}
+                <FiArrowUpRight
+                  className="vt-inline-arrow"
+                  aria-hidden="true"
+                />
+              </strong>
             </div>
           </Link>
         ))}
