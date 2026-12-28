@@ -1,60 +1,52 @@
-import React from "react";
-import AboutCard from "./AboutCard";
-import SectionTitle from "../General/SectionTitle";
-
+import FocusArt from "./FocusArt";
+import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
+const areas = [
+  [
+    "tech",
+    "Technology",
+    "We build software for everyday tasks, from booking a salon appointment to joining a live debate.",
+  ],
+  [
+    "education",
+    "Education",
+    "Our free courses cover building products with AI agents, mobile security and responsible AI for trading.",
+  ],
+  [
+    "finance",
+    "Finance",
+    "With Hexarlabs, traders can test their rules against examples and see why an AI analyst reached a decision.",
+  ],
+  [
+    "security",
+    "Mobile security",
+    "We review how apps protect accounts, handle sensitive data and respond when a device or session changes.",
+  ],
+];
 export default function AboutUs() {
-  const contentCards = [
-    {
-      id: 1,
-      icon: "/tech.svg",
-      title: "Technology",
-      description:
-        "We don’t just build tech for the sake of it; everything we make is intentional. From platforms to tools, we focus on solving real problems",
-      link: "/focus-area#tech",
-    },
-    {
-      id: 2,
-      icon: "/education.svg",
-      title: "Education",
-      description:
-        "We provide comprehensive training programs and resources to help individuals and organizations stay ahead in the tech landscape",
-      link: "/focus-area#education",
-    },
-    {
-      id: 3,
-      icon: "/finance.svg",
-      title: "Finance",
-      description:
-        "We’re making finance more fair and accessible. Simple tools built for everyday people so they can take control and build for the long run.",
-      link: "/focus-area#finance",
-    },
-  ];
-
   return (
-    <section className=" flex justify-center items-center w-full  lg:px-6 px-4 py-16 rounded-t-3xl z-50 bg-[rgba(23, 22, 21, 0.65)] backdrop-blur-2xl  ">
-      <section className=" ">
-        <div className="flex justify-center mb-6">
-          <SectionTitle title="Focus" />
-        </div>
-        <h2 className="text-center text-white font-semibold text-3xl md:text-[57px] mb-3 leading-[64px]">
-          Our Focus Area
+    <section id="focus" className="vt-wrap vt-block">
+      <div className="vt-label">About VigorTech</div>
+      <div className="vt-heading">
+        <h2>
+          Our focus areas<span>.</span>
         </h2>
-        <p className="text-center text-[#EAF5F4A6] max-w-xl mx-auto mb-12 text-[16px] leading-[24px]">
-          We&apos;re committed to excellence in three key sectors that drive
-          innovation and growth in today&apos;s digital economy.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 gap-y-10 lg:gap-8">
-          {contentCards.map((card, index) => (
-            <AboutCard
-              key={index}
-              title={card.title}
-              description={card.description}
-              icon={card.icon}
-              link={card.link}
-            />
-          ))}
-        </div>
-      </section>
+        <Link className="vt-next" href="/about-us#team">
+          Meet the team <FiArrowUpRight />
+        </Link>
+      </div>
+      <div className="vt-projects vt-areas">
+        {areas.map(([id, title, text]) => (
+          <Link key={id} href={"/focus-area#" + id}>
+            <FocusArt id={id} />
+            <h3>
+              {title}
+              <FiArrowUpRight />
+            </h3>
+            <p>{text}</p>
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

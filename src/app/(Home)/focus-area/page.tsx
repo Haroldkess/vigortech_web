@@ -1,94 +1,102 @@
-import Finance from "@/app/Component/FocusAreaPage/Finance";
-import OurCourses from "@/app/Component/FocusAreaPage/OurCourses";
-import OurServices from "@/app/Component/FocusAreaPage/OurServices";
-import TechSection from "@/app/Component/FocusAreaPage/TechSection";
-import Footer from "@/app/Component/General/Footer";
-import HeroGeneral from "@/app/Component/General/HeroGeneral";
-import SectionTitle from "@/app/Component/General/SectionTitle";
-import NavBar from "@/app/Component/General/NavBar";
+import Interior, { Jump } from "@/app/Component/General/Interior";
+import { Art } from "@/app/Component/HomePage/Work";
 import Image from "next/image";
-
-import React from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import Link from "next/link";
-
-export default function FocusArea() {
+export const metadata = {
+  title: "Our focus areas",
+  description:
+    "Explore VigorTech’s engineering, education, finance and mobile security work through four practical examples.",
+};
+const areas = [
+  [
+    "tech",
+    "Technology",
+    "Designing for live conversations",
+    "A reader on Nervus can respond to an opinion, enter a live Banter room or ask Aware for context. Each handoff needs to keep the original discussion in view.",
+    "Mobile and web apps · Cloud APIs · AI assistants",
+    "/work/nervus",
+    "Explore Nervus",
+    "nervus",
+  ],
+  [
+    "education",
+    "Education",
+    "Learn through practical projects",
+    "Build a prototype with AI agents, protect a mobile app or evaluate a trading idea using historical data. All three Institute courses are free.",
+    "Practical projects · Mentorship",
+    "/institute",
+    "Explore the Institute",
+    "",
+  ],
+  [
+    "finance",
+    "Finance",
+    "Making trading rules visible",
+    "Hexarlabs is our in-house product. A trader can describe a strategy, capture exceptions and compare an AI analyst’s decisions with examples before trusting the output.",
+    "Rule building · Scenario testing · Decision history",
+    "/work/hexarlabs",
+    "Explore Hexarlabs",
+    "hexarlabs",
+  ],
+  [
+    "security",
+    "Mobile security",
+    "Protecting sensitive screens",
+    "A biometric prompt can return after an app has left the foreground. Our open-source Flutter kit lets teams test that situation with a simulated invoice. Our reviews also cover API access, device checks and release controls.",
+    "Authentication · App hardening · Secure storage",
+    "/#open-source",
+    "Try the security kit",
+    "",
+  ],
+];
+export default function Focus() {
   return (
-    
-      <section className="overflow-x-hidden w-full">
-        <NavBar />
-        <HeroGeneral>
-          <section className="flex flex-col justify-center items-center gap-6 w-full h-full   my-20  ">
-            <SectionTitle title="Our focus" />
-
-            <section className=" space-y-4 ">
-              {/* <h1 className='text-white text-3xl md:text-5xl font-bold text-center'>Our Focus Area</h1> */}
-              <h1 className="text-white text-3xl md:text-6xl font-bold text-center leading-[64px]">
-                Our Focus Area
-              </h1>
-
-              <section className="flex flex-col items-center gap-4  justify-center w-[90vw] md:w-full ">
-                <p className="text-[#EAF5F4A6] text-md py-2 text-base font-medium text-center w-[90vw] md:w-[50vw]">
-                  Our focus is to co-create accessible digital solutions with
-                  local partners across Africa, empowering businesses and
-                  communities to thrive in the digital economy
-                </p>
-                <section className=" flex flex-col md:flex-row gap-4 ">
-                  <section className=" flex w-[90vw] md:w-[185px]  justify-center items-center">
-                    <Link href={"/contact-us"} className="w-full">
-                      <button className=" group border border-[#48B96B] h-[48px]  w-full md:py-4 font-normal justify-center rounded-md flex items-center gap-2 transition-colors duration-100 hover:bg-[#6CC78840]  hover:text-white">
-                        Get in touch{" "}
-                        <MdOutlineArrowOutward className="transition-transform duration-100 group-hover:rotate-45 text-[24px]" />
-                      </button>
-                    </Link>
-                  </section>
-                </section>
-              </section>
-            </section>
-          </section>
-        </HeroGeneral>
-        {/* bg image 1 */}
-        <section className="absolute left-0  md:top-[20vw] top-[15em] -translate-x-[95vw] md:-translate-x-[55%] z-20">
-          <Image
-            src={"/bgEarth.png"}
-            alt="Background Earth Left"
-            width={1000}
-            height={1000}
-            className="w-[600px] object-cover md:w-[75vw] max-w-none z-50"
-            priority
-          />
-        </section>
-        <section className=" pt-20 relative backdrop-blur-2xl  gap-y-10 flex flex-col  z-30  w-full mt-[-8em] md:mt-[-4em] ">
-          <TechSection />
-
-          <OurServices />
-
-          <section className="flex justify-center items-center w-full py-4 md:py-20">
+    <Interior
+      label="Our focus"
+      title="Four areas of work"
+      description="Explore a product or a real engineering question behind each area."
+      action={
+        <nav className="inner-links">
+          {areas.map(([id, name]) => (
+            <a key={id} href={"#" + id}>
+              {name}
+            </a>
+          ))}
+        </nav>
+      }
+    >
+      {areas.map(([id, name, title, body, stack, href, cta, slug], i) => (
+        <section id={id} className="inner-row focus-row" key={id}>
+          <div>
+            <div className="vt-label">
+              0{i + 1} / {name}
+            </div>
+            <h2>{title}</h2>
+            <p>{body}</p>
+            <small>{stack}</small>
+            <Jump href={href}>{cta}</Jump>
+          </div>
+          {slug ? (
+            <Art slug={slug} />
+          ) : id === "education" ? (
             <Image
-              src={"/line.svg"}
-              alt="line"
-              width={1000}
-              height={10}
-              className="h-20 md:h-10 w-[100vw]"
+              src="/optimized/mission.webp"
+              width={596}
+              height={596}
+              alt="Flutter and Dart"
             />
-          </section>
-
-          <OurCourses />
-
-          <section className="flex justify-center items-center w-full py-4 md:py-20">
-            <Image
-              src={"/line.svg"}
-              alt="line"
-              width={1000}
-              height={10}
-              className="h-20 md:h-10 w-[100vw]"
-            />
-          </section>
-
-          <Finance />
+          ) : (
+            <div className="vt-code">
+              <span>Flutter Mobile Security Kit</span>
+              <pre>
+                SessionGate(
+                {
+                  "\n  session: kit.session,\n  locked: buildUnlock,\n  content: buildInvoice,\n)"
+                }
+              </pre>
+            </div>
+          )}
         </section>
-      <Footer />
-      </section>
-    
+      ))}
+    </Interior>
   );
 }

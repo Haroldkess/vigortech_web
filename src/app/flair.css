@@ -1,0 +1,235 @@
+/* The line drawings are decorative and stay behind the interactive content. */
+:is(
+  #work,
+  #impact,
+  #focus,
+  #services,
+  #open-source,
+  .vt-learn,
+  .vt-contact,
+  .vt-inner-hero,
+  .vt-footer,
+  .vt-letter,
+  .study-story,
+  .vt-code,
+  .vt-areas a
+) {
+  position: relative;
+  isolation: isolate;
+}
+:is(
+    #work,
+    #impact,
+    #focus,
+    #services,
+    #open-source,
+    .vt-learn,
+    .vt-contact,
+    .vt-inner-hero,
+    .vt-footer,
+    .vt-letter,
+    .study-story,
+    .vt-code,
+    .vt-areas a
+  )::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.vt-home .vt-label,
+.vt-contact .vt-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vt-home .vt-label:before,
+.vt-contact .vt-label:before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #74cf8940, var(--green));
+}
+:is(#work, #impact, #focus, #services, #open-source, .vt-learn)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: clamp(78px, 12%, 170px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  pointer-events: none;
+}
+#work:before,
+#open-source:before {
+  inset: 0 -10% -5%;
+  background:
+    radial-gradient(ellipse at 16% 32%, #21503942, transparent 52%),
+    radial-gradient(ellipse at 81% 60%, #5a654328, transparent 50%);
+}
+#impact:before {
+  inset: 0 -9%;
+  background: linear-gradient(100deg, #172420, #1b201b 56%, #17211a);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 15%,
+    #000 85%,
+    transparent
+  );
+}
+#impact dl {
+  position: relative;
+}
+#impact dl:before {
+  content: "";
+  position: absolute;
+  inset: -80px -6% -40px;
+  pointer-events: none;
+  background: url("/lines/horizon.svg") right center/78% auto no-repeat;
+  mask-image: linear-gradient(171deg, #000 30%, transparent 62%);
+  opacity: 0.24;
+}
+#focus:before {
+  inset: 0 -10%;
+  background: radial-gradient(ellipse at 70% 50%, #2258393d, transparent 60%);
+}
+.vt-areas a {
+  overflow: hidden;
+  background: linear-gradient(136deg, #1a201d, #191c1b 56%, #203128);
+  --drawing: url("/lines/signal.svg");
+}
+.vt-areas a:nth-child(2) {
+  --drawing: url("/lines/fold.svg");
+}
+.vt-areas a:nth-child(3) {
+  --drawing: url("/lines/rise.svg");
+}
+.vt-areas a:before {
+  right: -4%;
+  top: -5px;
+  width: 72%;
+  height: 112px;
+  background: var(--drawing) right top/100% auto no-repeat;
+  mask-image:
+    linear-gradient(to bottom, black 30%, transparent 94%),
+    linear-gradient(90deg, transparent, #000 36%);
+  mask-composite: intersect;
+  opacity: 0.52;
+}
+.vt-areas a:is(:hover, :focus-visible):before {
+  opacity: 0.85;
+  transform: translate(-3%, 3%);
+}
+#services:before,
+.study-story:before,
+.vt-contact:before {
+  width: 58%;
+  height: 210px;
+  left: -9%;
+  bottom: 0;
+  background: url("/lines/horizon.svg") center/100% auto no-repeat;
+  mask-image: linear-gradient(90deg, #000, transparent 96%);
+  opacity: 0.37;
+}
+.study-story:before {
+  height: 105px;
+  opacity: 0.25;
+}
+.vt-contact:before {
+  bottom: 14%;
+}
+.vt-code {
+  overflow: hidden;
+}
+.vt-code:before {
+  top: 0;
+  right: -15%;
+  height: 100%;
+  width: 80%;
+  background: url("/lines/orbit.svg") center/contain no-repeat;
+  opacity: 0.32;
+  mask-image: linear-gradient(90deg, transparent 5%, black 80%);
+}
+.vt-learn:before {
+  inset: 0 14% 0 28%;
+  background: url("/lines/fold.svg") center/contain no-repeat;
+  opacity: 0.23;
+  mask-image: linear-gradient(90deg, transparent, #000 68%, transparent);
+}
+.vt-inner-hero:before,
+.vt-footer:before,
+.vt-letter:before {
+  inset: 0;
+  background: url("/lines/horizon.svg") left bottom/100% auto no-repeat;
+  opacity: 0.22;
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 42%,
+    transparent 58%,
+    black
+  );
+}
+.vt-inner-hero:before {
+  background-position: left 48%;
+  opacity: 0.32;
+}
+.vt-letter:before {
+  transform: scaleX(-1);
+}
+.vt-footer:before {
+  background-size: 61% auto;
+  background-position: right 105%;
+  mask-image: linear-gradient(0deg, black, transparent 47%);
+  opacity: 0.28;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vt-areas a:before {
+    transition:
+      transform 0.55s ease,
+      opacity 0.45s;
+  }
+}
+@media (max-width: 760px) {
+  #impact dl:before {
+    background-size: 130% auto;
+    background-position: top center;
+    opacity: 0.16;
+  }
+  .vt-areas a:before {
+    width: min(72%, 275px);
+    height: 90px;
+  }
+  #services:before,
+  .study-story:before,
+  .vt-contact:before {
+    width: 80%;
+    height: 155px;
+    top: 32px;
+    right: -12%;
+    left: auto;
+    transform: scaleX(-1);
+    opacity: 0.22;
+  }
+  .vt-contact,
+  .study {
+    overflow: clip;
+  }
+  .vt-contact:before {
+    top: 90px;
+    right: 0;
+  }
+  .vt-learn:before {
+    inset: 45% -5% 0 38%;
+  }
+  .vt-inner-hero:before,
+  .vt-letter:before,
+  .vt-footer:before {
+    background-size: 165% auto;
+  }
+  .vt-code:before {
+    opacity: 0.17;
+  }
+}

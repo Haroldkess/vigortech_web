@@ -31,7 +31,7 @@ export default function TeamCard({ imageSrc, name, role }: TeamCardProps) {
             <p
               className={`bg-clip-text relative text-transparent text-center font-semibold left-1  w-full  
                 ${role === "CTO" && "  left-[-4em]"}
-              ${role === "Co-Founder" && "left-[-0.5rem]"}
+              ${role === "Founder" && "left-[-0.5rem]"}
               ${role === "QA Engineer" && "left-2"}
               `}
               style={{

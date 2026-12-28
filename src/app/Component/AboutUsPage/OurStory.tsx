@@ -33,7 +33,7 @@ export default function OurStory() {
             <section className="relative">
               <section className=" flex justify-center flex-col  ">
                 <section className="">
-                  <img
+                  <Image
                     src={"/bgEarth.png"}
                     alt="earth"
                     width={200}

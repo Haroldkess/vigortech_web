@@ -1,0 +1,359 @@
+.study {
+  --accent: #bbec9e;
+  --ink: #121710;
+  overflow: clip;
+}
+.study[data-study="nervus"] {
+  --accent: #a8ceff;
+  --ink: #101425;
+}
+.study[data-study="the-shop-by-udy"] {
+  --accent: #f1ce9e;
+  --ink: #211913;
+}
+.study .vt-label {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.study .vt-label:before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+}
+.study-cover,
+.study-next {
+  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.study-cover {
+  border-bottom: 1px solid var(--rule);
+}
+.study-cover > .vt-art,
+.study-next > .vt-art {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(64%, 1100px);
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 37%);
+}
+.study-cover > .vt-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    #090a09ab,
+    transparent 35%,
+    transparent 86%,
+    #090a0944
+  );
+}
+.study-cover > .hexarlabs canvas {
+  width: 129%;
+  left: -14.5%;
+  top: 56%;
+}
+.study-cover > .hexarlabs:before {
+  width: 60%;
+  top: 56%;
+  transform: translateY(-50%);
+}
+.study-cover > .nervus .vt-room {
+  width: 42%;
+  margin-top: 9%;
+}
+.study-cover > .the-shop-by-udy img {
+  object-position: 50% 44%;
+}
+.study-inner {
+  padding-top: 124px;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(590px, 48vw, 820px);
+}
+.study-nav,
+.study-nav div,
+.study-nav a,
+.study-scroll,
+.study-next h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.study-nav {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+.study-nav a:hover,
+.study-scroll:hover {
+  color: var(--accent);
+}
+.study-nav div a {
+  background: #12141299;
+  border: 1px solid #ffffff57;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  justify-content: center;
+  font-size: 20px;
+}
+.study-nav span {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-right: 8px;
+  text-shadow: 0 1px 4px #000;
+}
+.study-intro {
+  margin: auto 0;
+  width: 48%;
+  padding: 44px 0 76px;
+}
+.study h1,
+.study h2 {
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.study h1 {
+  font-size: clamp(62px, 7.6vw, 118px);
+  line-height: 1.02;
+}
+.study[data-study="the-shop-by-udy"] h1 {
+  font-size: clamp(58px, 6.6vw, 96px);
+}
+.study-intro p {
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.48;
+  max-width: 32ch;
+  color: #eee;
+  margin: 20px 0 34px;
+  letter-spacing: -0.02em;
+}
+.study .vt-actions {
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.study .vt-button {
+  background: var(--accent);
+  color: var(--ink);
+}
+.study .vt-button:hover {
+  background: white;
+}
+.study-scroll {
+  font-size: 15px;
+}
+.study-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding-block: clamp(56px, 6vw, 106px);
+}
+.study h2 {
+  font-size: clamp(32px, 3.1vw, 50px);
+  line-height: 1.13;
+}
+.study-story p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+  margin: 20px 0 26px;
+}
+.study-story .vt-next {
+  color: var(--accent);
+}
+.study-steps > div {
+  border-top: 1px solid var(--rule);
+}
+.study-steps > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.study-steps button {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  padding: 23px 0;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: clamp(20px, 1.7vw, 26px);
+  letter-spacing: -0.035em;
+}
+.study-steps button span {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.study-steps button span,
+.study-steps svg,
+.study-steps button:hover {
+  color: var(--accent);
+}
+.study-steps p {
+  margin: 0 0 18px 40px;
+}
+.study-steps aside {
+  margin: 0 0 28px 40px;
+  border-left: 2px solid var(--accent);
+  padding: 3px 18px;
+  line-height: 1.55;
+  color: #e0e3dc;
+  font-size: 15px;
+}
+.study-steps strong {
+  display: block;
+  color: var(--accent);
+  font-weight: 550;
+  margin-bottom: 5px;
+}
+.study-next {
+  display: flex;
+  align-items: center;
+  min-height: 220px;
+  border-radius: 18px;
+  margin-bottom: 70px;
+  padding: 4%;
+}
+.study-next > .vt-art {
+  width: 48%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 50%);
+}
+.study-next h2 {
+  gap: 24px;
+}
+.study-next h2 svg {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-steps [id]:not([hidden]),
+  .study-intro {
+    animation: vt-appear 0.4s ease-out;
+  }
+  .study-next h2 svg {
+    transition: transform 0.3s;
+  }
+  .study-next:hover h2 svg {
+    transform: translateX(9px);
+  }
+}
+@media (min-width: 1700px) {
+  .study-cover > .vt-art {
+    right: calc(50% - 850px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 34%,
+      #000 89%,
+      transparent
+    );
+  }
+}
+@media (max-width: 960px) {
+  .study-story {
+    gap: 5%;
+  }
+  .study-intro {
+    width: 50%;
+  }
+  .study-cover > .nervus .vt-room {
+    width: 50%;
+  }
+}
+@media (max-width: 760px) {
+  .study-cover {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .study-inner {
+    min-height: 0;
+    padding-top: 104px;
+  }
+  .study-intro {
+    width: 100%;
+    padding: 36px 0 18px;
+  }
+  .study h1,
+  .study[data-study="the-shop-by-udy"] h1 {
+    font-size: clamp(46px, 12.5vw, 72px);
+  }
+  .study .vt-actions {
+    gap: 16px;
+  }
+  .study .vt-button {
+    padding-inline: 15px;
+    font-size: 14px;
+  }
+  .study-scroll {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .study-intro p {
+    margin: 14px 0 22px;
+  }
+  .study-cover > .vt-art {
+    width: 100%;
+    height: auto;
+    position: relative;
+    transform: none;
+    top: auto;
+    mask-image: linear-gradient(transparent, #000 20%);
+    aspect-ratio: 1.4;
+  }
+  .study-cover > .vt-art:after {
+    background: linear-gradient(transparent 88%, #0005);
+  }
+  .study-cover > .hexarlabs canvas,
+  .study-cover > .hexarlabs:before {
+    top: 52%;
+  }
+  .study-cover > .nervus .vt-room {
+    width: 44%;
+    margin-top: 6%;
+  }
+  .study-cover > .the-shop-by-udy img {
+    object-position: 50% 50%;
+  }
+  .study-story {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .study-steps p,
+  .study-steps aside {
+    margin-left: 0;
+  }
+  .study-steps button {
+    grid-template-columns: 32px 1fr auto;
+  }
+  .study-next {
+    padding: 24px;
+    min-height: 168px;
+    margin-bottom: 45px;
+  }
+  .study-next h2 {
+    font-size: 26px;
+    gap: 8px;
+    max-width: 10ch;
+  }
+  .study-next > .vt-art {
+    height: 100%;
+    width: 64%;
+    mask-image: linear-gradient(90deg, transparent, #000 80%);
+  }
+  .study-next h2,
+  .study-next .vt-label {
+    text-shadow: 0 1px 5px #000;
+  }
+}

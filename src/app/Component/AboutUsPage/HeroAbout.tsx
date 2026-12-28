@@ -31,10 +31,10 @@ export default function HeroAbout() {
                 <p className='text-[#EAF5F4A6] text-sm md:text-lg font-normal text-center mt-4'>Where purpose meets real impact.</p>
                 <section className=" flex flex-col md:flex-row gap-4 ">
                   <button className="bg-[#48B96B] md:px-8 px-4 py-2 font-normal text-[#171615] rounded-md">
-                    Explore our products
+                    Explore our work
                   </button>
                   <button className="border border-[#48B96B] px-8  py-2 font-normal justify-center rounded-md flex items-center gap-2">
-                    We&apos;re Hiring <MdOutlineArrowOutward />
+                    Careers <MdOutlineArrowOutward />
                   </button>
                 </section>
               </section>

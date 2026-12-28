@@ -29,7 +29,7 @@ export default function Team() {
           <TeamCard
             imageSrc="/Teams/ceo.svg"
             name="Harold Osuji"
-            role="Co-Founder"
+            role="Founder"
           />
           <TeamCard
             imageSrc="/Teams/VA.svg"

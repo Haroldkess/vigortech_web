@@ -1,49 +1,52 @@
 import ContactForm from "@/app/Component/ContactUsPage/Form";
 import Footer from "@/app/Component/General/Footer";
-import HeroGeneral from "@/app/Component/General/HeroGeneral";
-import SectionTitle from "@/app/Component/General/SectionTitle";
 import NavBar from "@/app/Component/General/NavBar";
-import React from "react";
-import Image from "next/image";
-
-export default function ContactUs() {
+import { inbox } from "@/app/contact";
+import Link from "next/link";
+export const metadata = {
+  title: "Contact VigorTech",
+  description:
+    "Discuss a project, request a consultation or contact VigorTech Institute.",
+};
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string; course?: string }>;
+}) {
+  const { topic, course } = await searchParams;
   return (
-    <section>
+    <>
       <NavBar />
-      <HeroGeneral>
-        <section className="flex flex-col justify-center items-center gap-6 w-full h-full relative z-10 mt-20 md:mt-28">
-          <SectionTitle title="Contact us" />
-          <section className=" ">
-            <h1 className="text-white text-3xl md:text-6xl font-bold text-center">
-              Contact Vigortech
-            </h1>
-            <section className="flex flex-col items-center gap-4  justify-center w-full">
-              <p className="text-[#EAF5F4A6] text-md text-md py-4 text-base font-normal text-center mt-4 md:w-[40vw]">
-                We&apos;re here to answer your questions and help you leverage
-                technology for your business growth.
-              </p>
-            </section>
-          </section>
-        </section>
-      </HeroGeneral>
-
-      <section className="absolute left-0  md:top-[20vw] top-[15em] -translate-x-[95vw] md:-translate-x-[55%] z-20">
-        <Image
-          src={"/bgEarth.png"}
-          alt="Background Earth Left"
-          width={1000}
-          height={1000}
-          className="w-[600px] object-cover md:w-[75vw] max-w-none z-50"
-          priority
+      <main className="vt-wrap vt-case vt-split vt-contact">
+        <div>
+          <div className="vt-label">Contact VigorTech</div>
+          <h1>
+            Talk to us<span>.</span>
+          </h1>
+          <p>
+            Tell us what you’re working on, ask about a course or introduce
+            yourself to the team. Please leave passwords, keys and private
+            customer data out of your message.
+          </p>
+          <a className="vt-next" href={"mailto:" + inbox}>
+            {inbox} ↗
+          </a>
+          <p>
+            <Link className="vt-next" href="/contact-us?topic=consultation">
+              Request a consultation ↗
+            </Link>
+          </p>
+        </div>
+        <ContactForm
+          key={String(topic) + course}
+          initial={topic}
+          course={course}
+          enabled={Boolean(
+            process.env.RESEND_API_KEY && process.env.ENQUIRY_FROM,
+          )}
         />
-      </section>
-
-      <section className=" pt-20 relative backdrop-blur-2xl  gap-y-10 flex flex-col  z-30  w-full mt-[-10em] md:mt-[-4em] ">
-        <section className="flex w-full justify-center items-center flex-col  md:pt-10">
-          <ContactForm />
-        </section>
-        <Footer />
-      </section>
-    </section>
+      </main>
+      <Footer />
+    </>
   );
 }

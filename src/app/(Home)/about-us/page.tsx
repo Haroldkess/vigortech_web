@@ -1,105 +1,98 @@
-import AboutStats from "@/app/Component/AboutUsPage/AboutStat";
-// import HeroAbout from '@/app/Component/AboutUsPage/HeroAbout'
-import OurFocus from "@/app/Component/AboutUsPage/OurFocus";
-import OurMission from "@/app/Component/AboutUsPage/OurMission";
-import OurStory from "@/app/Component/AboutUsPage/OurStory";
-import OurValues from "@/app/Component/AboutUsPage/OurValues";
-import Team from "@/app/Component/AboutUsPage/Team";
-import Footer from "@/app/Component/General/Footer";
-import HeroGeneral from "@/app/Component/General/HeroGeneral";
-import SectionTitle from "@/app/Component/General/SectionTitle";
-import NavBar from "@/app/Component/General/NavBar";
 import Image from "next/image";
-import React from "react";
-import GetInTouch from "@/app/Component/AboutUsPage/GetInTouch";
-
-export default function AboutUs() {
+import Interior, { Jump } from "@/app/Component/General/Interior";
+export const metadata = {
+  title: "About VigorTech",
+  description:
+    "Meet the VigorTech team in Enugu and explore our path from mobile engineering to education and open source.",
+};
+const people = [
+  ["ceo", "Harold Osuji", "Founder"],
+  ["cto", "Onomuefor Nelson", "CTO"],
+  ["cole", "Coleman Osuji", "Product designer"],
+  ["QA", "Boi Uche", "QA engineer"],
+  ["VA", "Agu Precious", "Virtual assistant"],
+];
+export default function About() {
   return (
-    <section className=" text-white font-inter">
-      <NavBar />
-      <HeroGeneral>
-        <section className="flex flex-col justify-center items-center gap-6 w-full h-full z-10   my-20 overflow-x-hidden  ">
-          <SectionTitle title="About us" />
-
-          <section className=" ">
-            <h1 className="text-white text-3xl md:text-6xl font-bold text-center">
-              We’re Building Africa’s
-              <br />
-              tomorrow, today!
-            </h1>
-
-            <section className="relative left-[50vw] md:left-[55%] top-[-1rem] ">
-              <Image
-                src="/newsLine.svg"
-                alt="Newsletter Icon"
-                width={200}
-                height={100}
-                className="h-4 w-[30%] md:h-10 md:w-[28%]"
-              />
-            </section>
-
-            <section className="flex flex-col items-center gap-4  justify-center w-[90vw] md:w-full ">
-              <p className="text-[#EAF5F4A6] text-md py-2 text-base  font-medium text-center ">
-                Where purpose meets real impact.
-              </p>
-              <GetInTouch />
-            </section>
-          </section>
-        </section>
-      </HeroGeneral>
-
-      <section className="absolute left-0 top-[15em] -translate-x-[95vw]  md:top-[24vw] md:-translate-x-[55%] z-20">
+    <Interior
+      label="About VigorTech  /  Enugu, Nigeria"
+      title="The people behind the products"
+      description="We build software for clients, develop our own products and teach the next generation of engineers through VigorTech Institute."
+      action={<Jump href="#team">Meet the team</Jump>}
+      art={
         <Image
-          src={"/bgEarth.png"}
-          alt="Background Earth Left"
-          width={1000}
-          height={1000}
-          className="w-[600px] object-cover md:w-[75vw] max-w-none z-50"
+          src="/optimized/mission.webp"
+          alt=""
+          width={518}
+          height={487}
           priority
         />
+      }
+    >
+      <section className="inner-row">
+        <div>
+          <div className="vt-label">From our founder</div>
+          <h2>How we got here</h2>
+          <p>
+            I started building software in 2018. Today I run VigorTech, where I
+            work with designers and engineers to take products from an early
+            idea through release.
+          </p>
+          <strong>Harold Osuji</strong>
+        </div>
+        <ol className="milestones">
+          {[
+            ["2018", "Harold begins working professionally with Flutter."],
+            [
+              "2020",
+              "Hexarlabs starts as a personal project. It now lives inside VigorTech as our in-house trading technology product.",
+            ],
+            [
+              "Today",
+              "Our work spans client applications, developer mentorship and open-source tools such as Flutter Mobile Security Kit.",
+            ],
+          ].map(([date, text]) => (
+            <li key={date}>
+              <strong>{date}</strong>
+              {text}
+            </li>
+          ))}
+        </ol>
       </section>
-
-      <section className=" pt-20 relative backdrop-blur-2xl  gap-y-10 flex flex-col  z-30  w-full mt-[-10em] md:mt-[-4em] ">
-        <AboutStats />
-        <OurStory />
-        <OurFocus />
-        <section className="flex justify-center items-center w-full py-4">
-          <Image
-            src={"/line.svg"}
-            alt="line"
-            width={100}
-            height={10}
-            className="h-4 w-[100vw]"
-          />
-        </section>
-
-        <OurMission />
-
-        <section className="flex justify-center items-center w-full py-4">
-          <Image
-            src={"/line.svg"}
-            alt="line"
-            width={100}
-            height={10}
-            className="h-4 w-[100vw]"
-          />
-        </section>
-
-        <OurValues />
-
-        <section className="flex justify-center items-center w-full py-4">
-          <Image
-            src={"/line.svg"}
-            alt="line"
-            width={100}
-            height={10}
-            className="h-4 w-[100vw]"
-          />
-        </section>
-
-        <Team />
-        <Footer />
+      <section className="inner-section" id="team">
+        <div className="vt-label">Our team</div>
+        <h2>Meet the team</h2>
+        <div className="portraits">
+          {people.map(([file, name, role]) => (
+            <figure key={file}>
+              <Image
+                unoptimized
+                src={"/optimized/" + file + ".webp"}
+                alt=""
+                width={480}
+                height={607}
+              />
+              <figcaption>
+                {name}
+                <small>{role}</small>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Jump href="/career">Working at VigorTech</Jump>
       </section>
-    </section>
+      <section className="inner-row">
+        <h2>What we want to leave behind</h2>
+        <div>
+          <p>
+            A client should be able to understand how their product works, test
+            changes and ship the next version. We bring the same approach to
+            teaching, where learners build projects they can explain and
+            maintain.
+          </p>
+          <Jump href="/#work">Explore our work</Jump>
+        </div>
+      </section>
+    </Interior>
   );
 }

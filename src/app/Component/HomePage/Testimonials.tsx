@@ -1,14 +1,14 @@
-import Image from "next/image";
-import React from "react";
-import Marquee from "react-fast-marquee";
-import SectionTitle from "../General/SectionTitle";
+"use client";
+import StoryAvatar from "./StoryAvatar";
+import { useState } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 const testimonials = [
   {
     quote:
       "After completing VigorTech’s full-stack coding bootcamp, I launched my first freelance gig in just two months. Their mentor support and project-based curriculum really deliver.",
     name: "Yoma Davids",
-    role: "VigorTech institute trainee",
+    role: "VigorTech Institute trainee",
   },
   {
     quote:
@@ -30,60 +30,87 @@ const testimonials = [
   },
 ];
 
-const Testimonials = () => {
+export default function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const current = testimonials[index];
+  const move = (step: number) =>
+    setIndex((i) => (i + step + testimonials.length) % testimonials.length);
   return (
-    <section className="w-full py-16">
-      <div className="text-center mb-12 px-4">
-        <SectionTitle title="Testimonials" />
-        <h2 className="text-white text-center text-3xl md:text-[57px]  leading-[64px] md:tracking-[-0.142px] md:text-6xl font-semibold lg:leading-[64px] lg:tracking-[-0.142px] pt-10">
-          What they say about us
-        </h2>
-        <p className="mt-3 text-[#EAF5F4A6] max-w-xl mx-auto text-base lg:font-normal lg:leading-normal lg:tracking-tight">
-          Discover how we&apos;ve helped businesses across different industries
-          achieve their goals.
-        </p>
-      </div>
-
-      <Marquee className="flex items-center w-full ">
-        {testimonials.map((testimonial, index) => (
-          <article
-            key={index}
-            className="border border-[#86868640] rounded-[10.75px]  w-[306.39px] mx-4 relative
-        md:rounded-[14px] md:w-[433px] p-4  md:px-[20px] md:border
-        lg:rounded-[14px] lg:w-[433px] h-[342.48px] max-h-[342.48px] lg:border
-        shrink-0"
-            style={{
-              background:
-                "linear-gradient(rgba(23, 22, 21, 0.8), rgba(51, 51, 51, 0.2))",
-            }}
-          >
-            <Image
-              src="/comma.svg"
-              alt={testimonial.name}
-              className="md:w-14 md:h-14 w-8 h-8 rounded-md mb-4 relative bottom-[-2.5em]"
-              width={10}
-              height={10}
-            />
-
-            <p className="text-[#EAF5F4A6]  font-normal text-[16px] text-left mb-6 leading-[24px]">
-              {testimonial.quote}
-            </p>
-
-        
-
-            <section className="absolute bottom-4 w-full ">
-              <hr className={`border-[#868686A6] my-4 w-[90%]`} />
-              <span className="bg-gradient-to-r from-[#48B96B] via-[#CCDC35] to-[#6CC788] bg-clip-text text-transparent font-medium text-[14px] leading-[20px] ">
-                {testimonial.name}
-              </span>
-
-              <p className="text-[#EAF5F4A6] text-[14px] leading-[24px] font-normal">{testimonial.role}</p>
-            </section>
-          </article>
+    <section className="vt-stories" id="testimonials" aria-label="Testimonials">
+      <svg
+        className="vt-ribbon"
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 24 }, (_, i) => (
+          <path
+            key={i}
+            d={`M-20 ${60 + i * 6} C390 ${380 - i * 11} 700 ${-120 + i * 21} 1460 ${172 - i * 5}`}
+          />
         ))}
-      </Marquee>
+      </svg>
+      <div className="vt-wrap vt-block">
+        <div className="vt-label">Testimonials</div>
+        <div className="vt-heading">
+          <h2>
+            Clients and learners<span>.</span>
+          </h2>
+          <div className="vt-controls">
+            <span>
+              0{index + 1} / 0{testimonials.length}
+            </span>
+            <button aria-label="Previous testimonial" onClick={() => move(-1)}>
+              <FiArrowLeft />
+            </button>
+            <button aria-label="Next testimonial" onClick={() => move(1)}>
+              <FiArrowRight />
+            </button>
+          </div>
+        </div>
+        <div className="vt-quotes">
+          <figure aria-live="polite" aria-atomic="true">
+            <div key={index}>
+              <svg
+                className="vt-mark"
+                width="52"
+                height="36"
+                viewBox="0 0 52 36"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0 36V22Q0 5 22 0V6Q10 10 10 18H21V36ZM29 36V22Q29 5 51 0V6Q39 10 39 18H50V36Z"
+                />
+              </svg>
+              <blockquote>{current.quote}</blockquote>
+              <figcaption>
+                <StoryAvatar index={index} />
+                <span>
+                  {current.name}
+                  <small>{current.role}</small>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+          <div className="vt-people">
+            {testimonials.map(({ name, role }, i) => (
+              <button
+                key={name}
+                aria-label={name}
+                aria-pressed={index === i}
+                onClick={() => setIndex(i)}
+              >
+                <StoryAvatar index={i} />
+                <span>
+                  {name}
+                  <small>{role}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Testimonials;
+}
