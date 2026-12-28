@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VigorTech
 
-## Getting Started
+The company website for [VigorTech](https://vigortech.org/), which I founded to build software products and support technology education. Visitors can explore our work, meet the team, discover training opportunities and contact us.
 
-First, run the development server:
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS 4**
 
-```bash
+## Where to make a change
+
+| Task | Start here |
+| --- | --- |
+| Change the homepage layout | [Home route](src/app/%28Home%29/page.tsx) |
+| Update navigation or footer links | [Shared components](src/app/Component/General) |
+| Edit the team presentation | [Team](src/app/Component/AboutUsPage/Team.tsx) and [individual cards](src/app/Component/AboutUsPage/TeamCard.tsx) |
+| Review careers and enquiries | [Job board](src/app/Component/CareerPage/JobBoard.tsx) and [contact form](src/app/Component/ContactUsPage/Form.tsx) |
+| Replace illustrations or photography | [Public assets](public) |
+
+The [root layout](src/app/layout.tsx) wraps the site. The App Router groups the main pages under `(Home)`, so the public paths stay short, including `/about-us`, `/institute` and `/focus-area`.
+
+## Run locally
+
+Use Node.js 22 and npm from the repository root.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Check the navigation, team cards and form layout at phone and desktop widths.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Check a production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Stop the development server first.
 
-## Learn More
+```sh
+npx --no-install eslint src
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+Use test data for contact-form checks and confirm the destination before sending anything.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Harold Osuji](https://github.com/Haroldkess) · [Engineering portfolio](https://portfolio-ef18c.web.app/)
